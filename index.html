@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Box - Creador de Canciones para Los Reales</title>
+    <meta name="description"
+        content="Aplicación creativa para desarrollar canciones a partir de ideas, frases y poemas. Genera letras completas con progresiones y estructuras musicales.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="logo-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 5L25 15H35L27.5 22.5L30 32.5L20 25L10 32.5L12.5 22.5L5 15H15L20 5Z"
+                                fill="url(#gradient1)" />
+                            <defs>
+                                <linearGradient id="gradient1" x1="5" y1="5" x2="35" y2="35">
+                                    <stop offset="0%" stop-color="#FF6B9D" />
+                                    <stop offset="100%" stop-color="#C248FF" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Music Box</h1>
+                        <p class="subtitle">Creador de Canciones - Los Reales</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" id="loadPoemsBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 7V17H17V7M10 3V13M10 3L6 7M10 3L14 7" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Cargar Poemas
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar - Poem Library -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Biblioteca de Ideas</h2>
+                    <span class="count" id="poemCount">0 poemas</span>
+                </div>
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" />
+                        <path d="M12.5 12.5L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Buscar ideas...">
+                </div>
+                <ul class="poem-list" id="poemList">
+                    <!-- Poems will be loaded here -->
+                </ul>
+            </aside>
+
+            <!-- Central Workspace -->
+            <section class="workspace">
+                <div class="workspace-header">
+                    <h2>Espacio de Creación</h2>
+                    <div class="workspace-actions">
+                        <button class="btn-outline" id="clearBtn">Limpiar</button>
+                        <button class="btn-primary" id="generateBtn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 10L8 14L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Generar Canción
+                        </button>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <div class="form-group">
+                        <label for="songTitle">Título de la Canción</label>
+                        <input type="text" id="songTitle" placeholder="Ej: Lo Real">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="songStyle">Estilo Musical</label>
+                            <select id="songStyle">
+                                <option value="rock-pop">Rock-Pop</option>
+                                <option value="rock">Rock</option>
+                                <option value="pop">Pop</option>
+                                <option value="jazz-fusion">Jazz Fusion</option>
+                                <option value="alternative">Alternative</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="songTempo">Tempo</label>
+                            <select id="songTempo">
+                                <option value="slow">Lento (60-80 BPM)</option>
+                                <option value="medium" selected>Medio (80-120 BPM)</option>
+                                <option value="fast">Rápido (120-160 BPM)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="songKey">Tonalidad</label>
+                            <select id="songKey">
+                                <option value="C">C Major</option>
+                                <option value="G">G Major</option>
+                                <option value="D">D Major</option>
+                                <option value="A" selected>A Major</option>
+                                <option value="E">E Major</option>
+                                <option value="Am">A Minor</option>
+                                <option value="Em">E Minor</option>
+                                <option value="Dm">D Minor</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="songTheme">Tema Principal</label>
+                            <select id="songTheme">
+                                <option value="">-- Selecciona un tema --</option>
+                                <option value="amor">Amor / Romance</option>
+                                <option value="rebeldia">Rebeldía / Revolución</option>
+                                <option value="libertad">Libertad / Independencia</option>
+                                <option value="existencial">Existencialismo / Reflexión</option>
+                                <option value="social">Crítica Social</option>
+                                <option value="amistad">Amistad / Hermandad</option>
+                                <option value="nostalgia">Nostalgia / Recuerdos</option>
+                                <option value="esperanza">Esperanza / Futuro</option>
+                                <option value="urbano">Vida Urbana / Ciudad</option>
+                                <option value="naturaleza">Naturaleza / Cosmos</option>
+                                <option value="locura">Locura / Pasión</option>
+                                <option value="identidad">Identidad / Autenticidad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="songPhilosophy">Filosofía / Tono</label>
+                            <select id="songPhilosophy">
+                                <option value="">-- Selecciona una filosofía --</option>
+                                <option value="esperanzador">Esperanzador / Optimista</option>
+                                <option value="melancolico">Melancólico / Nostálgico</option>
+                                <option value="revolucionario">Revolucionario / Combativo</option>
+                                <option value="introspectivo">Introspectivo / Contemplativo</option>
+                                <option value="energetico">Energético / Festivo</option>
+                                <option value="poetico">Poético / Surrealista</option>
+                                <option value="critico">Crítico / Desafiante</option>
+                                <option value="romantico">Romántico / Sensual</option>
+                                <option value="existencial">Existencial / Filosófico</option>
+                                <option value="liberador">Liberador / Catártico</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="inputIdeas">Ideas / Frases / Poema Original</label>
+                        <textarea id="inputIdeas" rows="8"
+                            placeholder="Escribe o pega tus ideas, frases o poemas aquí...&#10;&#10;Puedes mezclar español e inglés.&#10;El sistema desarrollará la letra completa."></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="includeSax" checked>
+                            <span class="checkbox-custom"></span>
+                            Incluir sección de saxofón
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel" id="resultsPanel">
+                <div class="results-header">
+                    <h2>Canción Generada</h2>
+                    <div class="results-actions">
+                        <button class="btn-icon" id="copyBtn" title="Copiar">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="6" y="6" width="10" height="10" stroke="currentColor" stroke-width="2" />
+                                <path d="M4 14H3V3H14V4" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </button>
+                        <button class="btn-icon" id="downloadBtn" title="Descargar">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 14V17H17V14M10 3V13M10 13L6 9M10 13L14 9" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="results-content" id="resultsContent">
+                    <div class="empty-state">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="40" r="35" stroke="url(#gradient2)" stroke-width="2" />
+                            <path d="M30 40C30 40 35 35 40 35C45 35 50 40 50 40" stroke="url(#gradient2)"
+                                stroke-width="2" stroke-linecap="round" />
+                            <path d="M30 48C30 48 35 53 40 53C45 53 50 48 50 48" stroke="url(#gradient2)"
+                                stroke-width="2" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="gradient2" x1="5" y1="5" x2="75" y2="75">
+                                    <stop offset="0%" stop-color="#FF6B9D" />
+                                    <stop offset="100%" stop-color="#C248FF" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <h3>Sin canción generada</h3>
+                        <p>Selecciona o escribe ideas y presiona "Generar Canción"</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
